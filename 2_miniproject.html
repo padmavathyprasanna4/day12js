@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 miniproject</title>
+</head>
+<h1>2 miniproject</h1>
+<body>
+    <script>
+        let books = [
+  { id: 1, title: "Dune", author: "Frank Herbert", genre: "Sci-Fi", available: true, borrower: null },
+  { id: 2, title: "1984", author: "George Orwell", genre: "Dystopian", available: true, borrower: null },
+  { id: 3, title: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fantasy", available: false, borrower: { name: "Ava Ng", contact: "ava@example.com", dueDate: "2025-11-20" } },
+];
+
+// 1) Store Book Records: helpers
+function addBook({ id, title, author, genre }) {
+  if (books.some(b => b.id === id)) throw new Error("A book with this ID already exists.");
+  books.push({ id, title, author, genre, available: true, borrower: null });
+  return true;
+}
+
+function getBookById(id) {
+  const b = books.find(b => b.id === id);
+  if (!b) throw new Error("Book not found.");
+  return b;
+}
+
+// 2) Search Books: by title, author, or genre (case-insensitive, partial)
+function searchBooks({ title, author, genre } = {}) {
+  const t = (s) => (s ?? "").toLowerCase();
+  return books.filter(b =>
+    (title ? t(b.title).includes(t(title)) : true) &&
+    (author ? t(b.author).includes(t(author)) : true) &&
+    (genre ? t(b.genre).includes(t(genre)) : true)
+  );
+}
+
+// 3) Track Borrowed Books: issue & return
+function borrowBook(id, { name, contact, dueDate } = {}) {
+  const b = getBookById(id);
+  if (!b.available) throw new Error("Book is already borrowed.");
+  if (!name) throw new Error("Borrower name is required.");
+  b.available = false;
+  b.borrower = { name, contact, dueDate };
+  return b;
+}
+
+function returnBook(id) {
+  const b = getBookById(id);
+  if (b.available) throw new Error("Book is not currently borrowed.");
+  b.available = true;
+  b.borrower = null;
+  return b;
+}
+
+// 4) List Available Books
+function listAvailableBooks() {
+  return books.filter(b => b.available);
+}
+
+// ===== Example usage =====
+console.log("Search by genre 'sci':", searchBooks({ genre: "sci" }));
+console.log("Available before borrow:", listAvailableBooks().map(b => b.title));
+
+borrowBook(2, { name: "Liam Lee", contact: "liam@example.com", dueDate: "2025-12-01" });
+console.log("Available after borrow:", listAvailableBooks().map(b => b.title));
+
+returnBook(2);
+console.log("Available after return:", listAvailableBooks().map(b => b.title));
+
+// Add a new book
+addBook({ id: 4, title: "Project Hail Mary", author: "Andy Weir", genre: "Sci-Fi" });
+console.log("All books now:", books);
+
+
+    </script>
+    
+</body>
+</html>

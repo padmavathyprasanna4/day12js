@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>2 Sample mini project</h1>
+    <script>
+        // 1. Store Order Details
+let orders = [
+  { orderId: 101, customerName: "Hanvika", items: ["Laptop", "Mouse"], totalAmount: 1200 },
+  { orderId: 102, customerName: "Barath", items: ["Keyboard", "Monitor"], totalAmount: 450 },
+  { orderId: 103, customerName: "Aswin", items: ["Headphones"], totalAmount: 150 },
+  { orderId: 104, customerName: "David", items: ["Phone", "Charger"], totalAmount: 800 }
+];
+
+// 2. Retrieve Specific Order (by ID or customer name) — FIXED
+function getOrder(searchKey) {
+  const foundOrders = orders.filter(order =>
+    // Coerce numeric-like values to Number for ID comparison
+    order.orderId === Number(searchKey) ||
+    // Only do name compare if the key is a string
+    (typeof searchKey === "string" &&
+     order.customerName.toLowerCase() === searchKey.toLowerCase())
+  );
+
+  if (foundOrders.length > 0) {
+    console.log("Order(s) found:");
+    console.log(foundOrders);
+  } else {
+    console.log("No matching order found.");
+  }
+  return foundOrders;
+}
+
+// 3. Calculate Total Revenue
+function calculateTotalRevenue() {
+  const totalRevenue = orders.reduce((sum, order) => sum + Number(order.totalAmount || 0), 0);
+  console.log(`Total Revenue: ₹${totalRevenue}`);
+  return totalRevenue;
+}
+
+// 4. Filter Orders by Customer
+function getOrdersByCustomer(customerName) {
+  const name = String(customerName || "").toLowerCase();
+  const customerOrders = orders.filter(order =>
+    order.customerName.toLowerCase() === name
+  );
+
+  if (customerOrders.length > 0) {
+    console.log(`Orders placed by ${customerName}:`);
+    console.log(customerOrders);
+  } else {
+    console.log(`No orders found for ${customerName}.`);
+  }
+  return customerOrders;
+}
+
+// --- Example calls ---
+getOrder(102);            // by ID (number)
+getOrder("Hanvika");      // by name (string)
+calculateTotalRevenue();
+getOrdersByCustomer("Aswin");
+
+
+    </script>
+    
+</body>
+</html>

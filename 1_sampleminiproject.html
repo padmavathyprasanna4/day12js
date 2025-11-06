@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 sampleminiproject</title>
+</head>
+<body>
+    <h1>1 sampleminiproject</h1>
+    <script>
+        let students = [
+    {name: "John", marks: [80, 75, 90]},
+    {name: "Emma", marks: [85, 95, 92]},
+    {name: "David", marks:[70, 60, 65]},
+];
+// Calculate and display average marks
+students.forEach(student => {
+    let avgMarks = student.marks.reduce((sum, mark) => sum + mark,0)/student.marks.length;
+    console.log(`${student.name} -Average Marks:${avgMarks}`);
+});
+    </script>
+    
+</body>
+</html>

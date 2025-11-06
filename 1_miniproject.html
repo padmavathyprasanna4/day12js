@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 miniproject</title>
+</head>
+<body>
+    <h1>1 miniproject</h1>
+    <script>
+       const inventory = [
+  { id: 1, name: "Laptop", category: "Electronics", quantity: 10, price: 800 },
+  { id: 2, name: "Headphones", category: "Accessories", quantity: 25, price: 50 },
+  { id: 3, name: "Coffee Maker", category: "Home Appliances", quantity: 5, price: 120 },
+];
+
+// 1️⃣ Store Product Details
+function addProduct({ id, name, category, quantity, price }) {
+  if (inventory.some(p => p.id === id)) throw new Error("Product ID already exists.");
+  inventory.push({ id, name, category, quantity, price });
+  return true;
+}
+
+// 2️⃣ Check Stock Availability
+function checkStock({ id, name }) {
+  const product = inventory.find(
+    p => (id && p.id === id) || (name && p.name.toLowerCase() === name.toLowerCase())
+  );
+  if (!product) return "Product not found.";
+  return `${product.name}: ${product.quantity > 0 ? product.quantity + " in stock" : "Out of stock"}`;
+}
+
+// 3️⃣ Update Inventory (add or remove stock)
+function updateStock(id, change) {
+  const product = inventory.find(p => p.id === id);
+  if (!product) throw new Error("Product not found.");
+  const newQty = product.quantity + change;
+  if (newQty < 0) throw new Error("Insufficient stock.");
+  product.quantity = newQty;
+  return product;
+}
+
+// 4️⃣ Calculate Total Inventory Value
+function totalInventoryValue() {
+  return inventory.reduce((sum, p) => sum + p.quantity * p.price, 0);
+}
+
+// ===== Example Usage =====
+
+// Check stock by ID or name
+console.log(checkStock({ id: 1 }));
+console.log(checkStock({ name: "Headphones" }));
+
+// Add new product
+addProduct({ id: 4, name: "Keyboard", category: "Accessories", quantity: 15, price: 40 });
+
+// Update stock (simulate sale and restock)
+updateStock(1, -2); // Sold 2 laptops
+updateStock(2, 10); // Received 10 new headphones
+
+// Calculate total inventory value
+console.log("Total Inventory Value: $", totalInventoryValue());
+
+// Display updated inventory
+console.log("Updated Inventory:", inventory);
+ 
+    </script>
+    
+</body>
+</html>
